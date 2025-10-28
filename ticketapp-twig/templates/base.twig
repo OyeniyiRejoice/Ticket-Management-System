@@ -8,21 +8,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}TicketApp{% endblock %}</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/navbar.css">
+  {% block head %}{% endblock %}
 </head>
 <body>
   <nav class="navbar">
-    <div class="container">
-      <a href="?page=landing" class="logo">🎟️ TicketApp</a>
-      <div>
-        {% if session %}
-          <span>{{ session.email }}</span>
-          <a href="?page=logout" class="btn-logout">Logout</a>
-        {% else %}
-          <a href="?page=login">Login</a>
-          <a href="?page=register">Signup</a>
-        {% endif %}
-      </div>
+    <div class="nav-logo">
+      <a href="?page=landing">🎟️ TicketApp</a>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a href="?page=landing" class="{% if page == 'landing' %}active{% endif %}">Home</a>
+      <a href="?page=dashboard" class="{% if page == 'dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="?page=tickets" class="{% if page == 'tickets' %}active{% endif %}">Tickets</a>
+      {% if session and session.email is defined %}
+        <a href="?page=logout">Logout</a>
+      {% else %}
+        <a href="?page=login">Login</a>
+        <a href="?page=register">Signup</a>
+      {% endif %}
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+      <div class="bar" id="bar1"></div>
+      <div class="bar" id="bar2"></div>
+      <div class="bar" id="bar3"></div>
     </div>
   </nav>
 
@@ -33,5 +44,19 @@
       &copy; {{ "now"|date("Y") }} TicketApp
     </div>
   </footer>
+
+  <script>
+    // Simple menu toggle to emulate React Navbar behaviour
+    (function(){
+      const toggle = document.getElementById('menu-toggle');
+      const links = document.getElementById('nav-links');
+      const bars = document.querySelectorAll('.bar');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', () => {
+        links.classList.toggle('open');
+        bars.forEach(b => b.classList.toggle('open'));
+      });
+    })();
+  </script>
 </body>
 </html>

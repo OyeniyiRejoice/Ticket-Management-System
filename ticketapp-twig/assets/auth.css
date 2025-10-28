@@ -1,0 +1,131 @@
+/* Auth pages styling from React auth.css */
+.login-container,
+.auth-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1b263b, #0d1b2a);
+  padding: 2rem;
+}
+
+.login-box,
+.auth-box {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: #fff;
+}
+
+.login-box h2,
+.auth-box h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.login-box p,
+.auth-box p {
+  color: #cfe8ff;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0d1b2a;
+}
+
+.btn-login,
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: #00b4d8;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-login:hover,
+.btn-primary:hover {
+  background: #0096c7;
+}
+
+.error-text {
+  color: #ff6b6b;
+  background: rgba(255, 0, 0, 0.1);
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.signup-link,
+.login-link {
+  margin-top: 1.5rem;
+  color: #cfe8ff;
+}
+
+.signup-link span,
+.login-link span,
+.auth-link {
+  color: #00b4d8;
+  cursor: pointer;
+  text-decoration: none;
+  margin-left: 0.3rem;
+}
+
+.signup-link span:hover,
+.login-link span:hover,
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* Mobile tweaks for auth box to match React/Vue responsive behavior */
+@media (max-width: 520px) {
+  .login-box,
+  .auth-box {
+    padding: 1.25rem;
+    border-radius: 12px;
+    max-width: 92%;
+  }
+
+  .login-box h2,
+  .auth-box h2 {
+    font-size: 1.4rem;
+  }
+
+  .input-group input {
+    padding: 0.7rem;
+  }
+
+  .btn-login,
+  .btn-primary {
+    padding: 0.8rem;
+    font-size: 0.95rem;
+  }
+}

@@ -7,7 +7,7 @@
         <div class="hero-content">
           <h1>Welcome to <span>TicketApp</span> 🎟️</h1>
           <p>
-            Simplify ticket management — create, track, and resolve tickets with ease.
+            Manage, track, and organize your tickets with ease. Our platform provides a seamless experience for handling all your ticketing needs
           </p>
           <div class="hero-buttons">
             <router-link to="/auth/login" class="btn-primary">Login</router-link>
@@ -44,6 +44,7 @@ import NavBar from '../components/NavBar.vue'
   box-sizing: border-box;
 }
 
+
 .hero {
   position: relative;
   min-height: 100vh;
@@ -60,9 +61,7 @@ import NavBar from '../components/NavBar.vue'
 .hero-content {
   z-index: 2;
   max-width: 700px;
-  /*margin: 0 auto;
-  width: 100%;
-  display: block;*/
+  
 }
 
 .hero h1 {

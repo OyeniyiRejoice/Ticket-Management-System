@@ -1,6 +1,7 @@
 <template>
   <div>
     <NavBar />
+    
     <div class="auth-container">
       <div class="auth-box">
       <h2>Welcome Back 👋</h2>

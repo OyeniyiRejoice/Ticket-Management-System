@@ -8,6 +8,7 @@ import Layout from "../components/Layout";
 import "./Landing.css";
 import { Link } from "react-router-dom";
 
+
 export default function Landing() {
   return (
     <Layout>
@@ -16,7 +17,7 @@ export default function Landing() {
         <div className="hero-content">
           <h1>Welcome to <span>TicketApp</span> 🎟️</h1>
           <p>
-            Simplify ticket management — create, track, and resolve tickets with ease.
+            Manage, track, and organize your tickets with ease. Our platform provides a seamless experience for handling all your ticketing needs
           </p>
           <div className="hero-buttons">
             <Link to="/login" className="btn-primary">Login</Link>
