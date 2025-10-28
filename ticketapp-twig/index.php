@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: ?page=dashboard');
             exit;
         } else {
+            
             $error = 'Email already exists or invalid input.';
         }
     }
