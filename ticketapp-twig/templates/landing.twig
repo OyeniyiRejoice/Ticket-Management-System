@@ -1,0 +1,18 @@
+
+
+{% extends 'base.twig' %}
+
+{% block title %}Welcome to TicketApp{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>🎟️ Welcome to TicketApp</h1>
+    <p>Manage, track, and organize your tickets easily.</p>
+    <a href="?page=login" class="btn">Login</a>
+    <a href="?page=register" class="btn">Get Started</a>
+  </div>
+  <div class="circle" style="top:50px; left:20px;"></div>
+  <div class="circle" style="top:150px; right:50px;"></div>
+</section>
+{% endblock %}

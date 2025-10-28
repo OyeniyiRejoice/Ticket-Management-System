@@ -1,0 +1,65 @@
+
+{% extends 'base.twig' %}
+
+{% block title %}Tickets{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Manage Your Tickets</h2>
+
+  <!-- Create Ticket Form -->
+  <form action="?page=tickets" method="post" class="ticket-form">
+    <h3>Create New Ticket</h3>
+    <label for="title">Title*</label>
+    <input type="text" name="title" id="title" required>
+    
+    <label for="description">Description</label>
+    <textarea name="description" id="description"></textarea>
+
+    <label for="status">Status*</label>
+    <select name="status" id="status" required>
+      <option value="open">Open</option>
+      <option value="in_progress">In Progress</option>
+      <option value="closed">Closed</option>
+    </select>
+
+    <button type="submit" name="create_ticket" class="btn">Add Ticket</button>
+  </form>
+
+  <!-- Ticket List -->
+  <div class="ticket-list">
+    {% if tickets is defined and tickets|length > 0 %}
+      <h3>Your Tickets</h3>
+      <ul>
+        {% for ticket in tickets %}
+          <li class="ticket-card">
+            <strong>{{ ticket.title }}</strong> - {{ ticket.description|default('No description') }}
+            <span class="status {{ ticket.status }}">{{ ticket.status|capitalize }}</span>
+            
+            <!-- Edit Ticket -->
+            <form action="?page=tickets" method="post" class="inline-form">
+              <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+              <input type="text" name="title" value="{{ ticket.title }}" required>
+              <input type="text" name="description" value="{{ ticket.description|default('') }}">
+              <select name="status" required>
+                <option value="open" {% if ticket.status=='open' %}selected{% endif %}>Open</option>
+                <option value="in_progress" {% if ticket.status=='in_progress' %}selected{% endif %}>In Progress</option>
+                <option value="closed" {% if ticket.status=='closed' %}selected{% endif %}>Closed</option>
+              </select>
+              <button type="submit" name="update_ticket" class="btn btn-small">Update</button>
+            </form>
+
+            <!-- Delete Ticket -->
+            <form action="?page=tickets" method="post" class="inline-form">
+              <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+              <button type="submit" name="delete_ticket" class="btn btn-small btn-danger" onclick="return confirm('Are you sure?');">Delete</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No tickets found. Create one above!</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

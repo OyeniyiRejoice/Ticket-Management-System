@@ -1,0 +1,19 @@
+{
+  "name": "ticketapp-twig",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx tailwindcss --input ./assets/style.css --output ./assets/main.css --watch",
+    "build": "npx tailwindcss --input ./assets/style.css --output ./assets/main.css --minify",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.16"
+  }
+}

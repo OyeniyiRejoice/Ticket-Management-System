@@ -1,0 +1,22 @@
+
+{% extends 'base.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Welcome, {{ user.email }}</h2>
+  <div class="cards">
+    <div class="card">Total tickets: {{ tickets is defined ? tickets|length : 0 }}</div>
+    <div class="card">
+      Open tickets: 
+      {{ tickets is defined ? tickets|filter(t => t.status == 'open')|length : 0 }}
+    </div>
+    <div class="card">
+      Resolved tickets: 
+      {{ tickets is defined ? tickets|filter(t => t.status == 'closed')|length : 0 }}
+    </div>
+  </div>
+  <a href="?page=tickets" class="btn">Manage Tickets</a>
+</div>
+{% endblock %}

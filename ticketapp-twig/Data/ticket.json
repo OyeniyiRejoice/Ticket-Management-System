@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "title": "Login issue",
+    "description": "Cannot log in with my credentials.",
+    "status": "open"
+  },
+  {
+    "id": 2,
+    "title": "Payment failed",
+    "description": "Payment gateway timeout.",
+    "status": "pending"
+  }
+]

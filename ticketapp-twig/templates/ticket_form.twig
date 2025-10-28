@@ -1,0 +1,21 @@
+
+{% extends 'base.twig' %}
+
+{% block title %}Create/Edit Ticket{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Create Ticket</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="POST" action="?page=ticket_form">
+    <input type="text" name="title" placeholder="Title" required>
+    <textarea name="description" placeholder="Description"></textarea>
+    <select name="status" required>
+      <option value="open">Open</option>
+      <option value="in_progress">In Progress</option>
+      <option value="closed">Closed</option>
+    </select>
+    <button type="submit">Save Ticket</button>
+  </form>
+</div>
+{% endblock %}
