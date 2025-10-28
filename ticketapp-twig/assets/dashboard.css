@@ -1,0 +1,113 @@
+.dashboard {
+  padding: 2rem;
+  color: #fff;
+  background: #0d1b2a;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 160px;
+}
+
+.user-greeting {
+  color: #cfe8ff;
+  font-weight: 500;
+}
+
+.user-email {
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 520px) {
+  .user-info {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .user-email {
+    white-space: normal;
+  }
+}
+
+.btn-logout {
+  background: #e63946;
+  border: none;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-logout:hover {
+  background: #d62828;
+}
+
+.stats-section {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.stat-card.open {
+  border-top: 4px solid #38b000;
+}
+
+.stat-card.in_progress {
+  border-top: 4px solid #ffba08;
+}
+
+.stat-card.closed {
+  border-top: 4px solid #9e9e9e;
+}
+
+.ticket-list {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-top: 2rem;
+}
+
+.ticket-list h2 {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.ticket-list p {
+  color: #cfe8ff;
+}

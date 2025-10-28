@@ -3,5 +3,14 @@
         "name": null,
         "email": "oyeniyi229@gmail.com",
         "password": "$2y$10$XsPxgWo2oCjmOG3nFyTiEO9\/Fw58jKy2.bmF8OmqWw1OrVfUuBMri"
+    },
+    "adenike0786@gmail.com": {
+        "name": "ADENIKE OYENIYI",
+        "password": "$2y$10$tyCNsC4aMq1Yo1CYChlfdO4zpXa7EF\/dTwwfeCqV08wF2Mnxv.tZC"
+    },
+    "cli-test@example.local": {
+        "name": "CLI Test",
+        "email": "cli-test@example.local",
+        "password": "$2y$10$McWzHQgHRtSCcYkntNlXNOGW95k8GCdBJh.EQ\/2TFQYJUcZ5eGqqu"
     }
 }

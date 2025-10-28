@@ -3,20 +3,44 @@
 
 {% block title %}Dashboard{% endblock %}
 
+{% block head %}
+{{ parent() }}
+<link rel="stylesheet" href="/assets/dashboard.css">
+{% endblock %}
+
 {% block content %}
-<div class="container">
-  <h2>Welcome, {{ user.email }}</h2>
-  <div class="cards">
-    <div class="card">Total tickets: {{ tickets is defined ? tickets|length : 0 }}</div>
-    <div class="card">
-      Open tickets: 
-      {{ tickets is defined ? tickets|filter(t => t.status == 'open')|length : 0 }}
+<main class="dashboard">
+  <header class="dashboard-header">
+    <h1>🎟️ Ticket Dashboard</h1>
+    <div class="user-section">
+      <div class="user-info">
+        <span class="user-greeting">Welcome,</span>
+        <span class="user-email">{{ session.email }}</span>
+      </div>
+      <form method="POST" action="?page=logout" style="display: inline;">
+        <button type="submit" class="btn-logout">Logout</button>
+      </form>
     </div>
-    <div class="card">
-      Resolved tickets: 
-      {{ tickets is defined ? tickets|filter(t => t.status == 'closed')|length : 0 }}
+  </header>
+  
+  <section class="stats-section">
+    <div class="stat-card open">
+      <h3>Open Tickets</h3>
+      <p>{{ tickets is defined ? tickets|filter(t => t.status == 'open')|length : 0 }}</p>
     </div>
-  </div>
-  <a href="?page=tickets" class="btn">Manage Tickets</a>
-</div>
+    <div class="stat-card in_progress">
+      <h3>In Progress Tickets</h3>
+      <p>{{ tickets is defined ? tickets|filter(t => t.status == 'in_progress')|length : 0 }}</p>
+    </div>
+    <div class="stat-card closed">
+      <h3>Closed Tickets</h3>
+      <p>{{ tickets is defined ? tickets|filter(t => t.status == 'closed')|length : 0 }}</p>
+    </div>
+  </section>
+
+  <section class="ticket-list">
+    <h2>My Tickets</h2>
+    <p>View or manage your tickets in the <a href="?page=tickets" style="color: #00b4d8; text-decoration: none;">Ticket Manager</a> page.</p>
+  </section>
+</main>
 {% endblock %}

@@ -7,6 +7,8 @@ $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/templates');
 $twig = new \Twig\Environment($loader);
 // --- FIX 2: Add global app variables for Twig to access $_GET (error/success) and $_SESSION ---
 $twig->addGlobal('app', ['request' => $_GET, 'session' => $_SESSION]);
+// Also expose session directly for older templates that expect `session` variable
+$twig->addGlobal('session', $_SESSION);
 
 
 // Users storage
@@ -21,6 +23,8 @@ $tickets = json_decode(file_get_contents($ticketsFile), true);
 
 // Simple routing
 $page = $_GET['page'] ?? 'landing';
+// expose page to Twig so templates can mark active links
+$twig->addGlobal('page', $page);
 
 // Variable to store any authentication-related error
 $error = null;
@@ -29,29 +33,59 @@ $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     if ($page === 'register') {
+        // Debug logging
+        error_log("POST data received: " . print_r($_POST, true));
+        error_log("Raw request body: " . file_get_contents('php://input'));
+        
+        $name = trim($_POST['name'] ?? '');
         $email = trim($_POST['email'] ?? '');
         $password = trim($_POST['password'] ?? '');
-        if ($email && $password && !isset($users[$email])) {
+        
+        if (!$name || !$email || !$password) {
+            $error = 'All fields are required';
+            error_log("Registration failed: missing fields");
+        } else if (isset($users[$email])) {
+            $error = 'Email already registered';
+            error_log("Registration failed: email exists");
+        } else {
+            // Create new user
             $users[$email] = [
-                'password' => password_hash($password, PASSWORD_DEFAULT),
+                'name' => $name,
+                'email' => $email,
+                'password' => password_hash($password, PASSWORD_DEFAULT)
             ];
+            
+            error_log("Creating user: " . json_encode($users[$email]));
             file_put_contents($usersFile, json_encode($users, JSON_PRETTY_PRINT));
-
+            
+            // Set session
             $_SESSION['user'] = $email;
+            $_SESSION['email'] = $email;
+            $_SESSION['name'] = $name;
+            
+            // Update Twig globals
+            $twig->addGlobal('session', $_SESSION);
+            
             header('Location: ?page=dashboard');
             exit;
         } else {
-            
             $error = 'Email already exists or invalid input.';
         }
+        
+        // registration flow handled above; if we reached here, $error is set and will be shown in the form
     }
 
     if ($page === 'login') {
         $email = trim($_POST['email'] ?? '');
         $password = trim($_POST['password'] ?? '');
         if (isset($users[$email]) && password_verify($password, $users[$email]['password'])) {
-            // --- TASK RULE: Must use 'ticketapp_session' key (using 'user' for now, but should adjust) ---
-            $_SESSION['user'] = $email; 
+            // Set session keys used by templates
+            $_SESSION['user'] = $email;
+            $_SESSION['email'] = $email;
+            $_SESSION['name'] = $users[$email]['name'] ?? null;
+            // Re-expose session global in Twig for this request
+            $twig->addGlobal('session', $_SESSION);
+
             header('Location: ?page=dashboard');
             exit;
         } else {

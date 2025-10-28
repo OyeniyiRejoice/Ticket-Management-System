@@ -8,13 +8,13 @@
 </head>
 <body>
   <nav>
-    <a href="/">🏠 Home</a>
+    <a href="?page=landing">🏠 Home</a>
     {% if app.session.user is defined %}
-      <a href="/dashboard">🎫 Dashboard</a>
-      <a href="/logout">🚪 Logout</a>
+      <a href="?page=dashboard">🎫 Dashboard</a>
+      <a href="?page=logout">🚪 Logout</a>
     {% else %}
-      <a href="/login">🔑 Login</a>
-      <a href="/register">📝 Register</a>
+      <a href="?page=login">🔑 Login</a>
+      <a href="?page=register">📝 Register</a>
     {% endif %}
   </nav>
 

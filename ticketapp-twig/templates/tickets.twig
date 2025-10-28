@@ -1,65 +1,130 @@
 
 {% extends 'base.twig' %}
 
-{% block title %}Tickets{% endblock %}
+{% block title %}Ticket Manager{% endblock %}
+
+{% block head %}
+{{ parent() }}
+<link rel="stylesheet" href="/assets/tickets.css">
+{% endblock %}
 
 {% block content %}
-<div class="container">
-  <h2>Manage Your Tickets</h2>
+<main class="tickets-page">
+  <header class="tickets-header">
+    <h1>🎫 Ticket Manager</h1>
+  </header>
+
+  {# show success / error messages from actions (create/update/delete) #}
+  {% if app.request.success is defined and app.request.success %}
+    <p class="success-text">{{ app.request.success }}</p>
+  {% endif %}
+  {% if app.request.error is defined and app.request.error %}
+    <p class="error-text">{{ app.request.error }}</p>
+  {% endif %}
 
   <!-- Create Ticket Form -->
   <form action="?page=tickets" method="post" class="ticket-form">
+    <input type="hidden" name="action" value="create">
     <h3>Create New Ticket</h3>
-    <label for="title">Title*</label>
-    <input type="text" name="title" id="title" required>
     
-    <label for="description">Description</label>
-    <textarea name="description" id="description"></textarea>
+    {% if app.request.error %}
+      <p class="error-text">{{ app.request.error }}</p>
+    {% endif %}
+    
+    <div class="form-group">
+      <label for="title">Title*</label>
+      <input type="text" name="title" id="title" required placeholder="What's the ticket about?">
+    </div>
+    
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea name="description" id="description" placeholder="Add more details..."></textarea>
+    </div>
 
-    <label for="status">Status*</label>
-    <select name="status" id="status" required>
-      <option value="open">Open</option>
-      <option value="in_progress">In Progress</option>
-      <option value="closed">Closed</option>
-    </select>
+    <div class="form-group">
+      <label for="status">Status*</label>
+      <select name="status" id="status" required>
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="closed">Closed</option>
+      </select>
+    </div>
 
-    <button type="submit" name="create_ticket" class="btn">Add Ticket</button>
+    <button type="submit" class="btn-edit">Create Ticket</button>
   </form>
 
   <!-- Ticket List -->
   <div class="ticket-list">
+    <h3>My Tickets</h3>
+    
     {% if tickets is defined and tickets|length > 0 %}
-      <h3>Your Tickets</h3>
-      <ul>
-        {% for ticket in tickets %}
-          <li class="ticket-card">
-            <strong>{{ ticket.title }}</strong> - {{ ticket.description|default('No description') }}
-            <span class="status {{ ticket.status }}">{{ ticket.status|capitalize }}</span>
+      {% for ticket in tickets %}
+        <div class="ticket-card">
+          <div class="ticket-info">
+            <h4 class="ticket-title">{{ ticket.title }}</h4>
+            {% if ticket.description %}
+              <p class="ticket-description">{{ ticket.description }}</p>
+            {% endif %}
+          </div>
+          
+          <span class="ticket-status {{ ticket.status }}">
+            {{ ticket.status|replace({'_': ' '})|title }}
+          </span>
+          
+          <div class="ticket-actions">
+            <button type="button" class="btn-edit" onclick="document.getElementById('edit-{{ ticket.id }}').style.display='flex'">
+              Edit
+            </button>
             
-            <!-- Edit Ticket -->
-            <form action="?page=tickets" method="post" class="inline-form">
-              <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
-              <input type="text" name="title" value="{{ ticket.title }}" required>
-              <input type="text" name="description" value="{{ ticket.description|default('') }}">
-              <select name="status" required>
-                <option value="open" {% if ticket.status=='open' %}selected{% endif %}>Open</option>
-                <option value="in_progress" {% if ticket.status=='in_progress' %}selected{% endif %}>In Progress</option>
-                <option value="closed" {% if ticket.status=='closed' %}selected{% endif %}>Closed</option>
-              </select>
-              <button type="submit" name="update_ticket" class="btn btn-small">Update</button>
+            <form action="?page=tickets" method="post" style="display:inline">
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="id" value="{{ ticket.id }}">
+              <button type="submit" class="btn-delete" onclick="return confirm('Delete this ticket?')">
+                Delete
+              </button>
             </form>
+          </div>
+        </div>
 
-            <!-- Delete Ticket -->
-            <form action="?page=tickets" method="post" class="inline-form">
-              <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
-              <button type="submit" name="delete_ticket" class="btn btn-small btn-danger" onclick="return confirm('Are you sure?');">Delete</button>
+        <!-- Edit Modal -->
+        <div id="edit-{{ ticket.id }}" class="modal" style="display:none" onclick="if(event.target === this) this.style.display='none'">
+          <div class="modal-content">
+            <form action="?page=tickets" method="post">
+              <input type="hidden" name="action" value="update">
+              <input type="hidden" name="id" value="{{ ticket.id }}">
+              
+              <div class="form-group">
+                <label>Title*</label>
+                <input type="text" name="title" value="{{ ticket.title }}" required>
+              </div>
+              
+              <div class="form-group">
+                <label>Description</label>
+                <textarea name="description">{{ ticket.description }}</textarea>
+              </div>
+              
+              <div class="form-group">
+                <label>Status*</label>
+                <select name="status" required>
+                  <option value="open" {% if ticket.status == 'open' %}selected{% endif %}>Open</option>
+                  <option value="in_progress" {% if ticket.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                  <option value="closed" {% if ticket.status == 'closed' %}selected{% endif %}>Closed</option>
+                </select>
+              </div>
+              
+              <div class="modal-actions">
+                <button type="button" class="btn-delete" onclick="this.closest('.modal').style.display='none'">
+                  Cancel
+                </button>
+                <button type="submit" class="btn-edit">Save Changes</button>
+              </div>
             </form>
-          </li>
-        {% endfor %}
-      </ul>
+          </div>
+        </div>
+      {% endfor %}
     {% else %}
-      <p>No tickets found. Create one above!</p>
+      <p>No tickets yet. Create your first ticket above!</p>
     {% endif %}
   </div>
-</div>
+</main>
 {% endblock %}
